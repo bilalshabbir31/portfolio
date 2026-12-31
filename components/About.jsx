@@ -30,7 +30,7 @@ const About = () => {
       <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div>
           <p className="max-w-2xl text-xl leading-relaxed md:text-2xl md:leading-relaxed">
-            I&apos;m a Full Stack Software Engineer with 4+ years of experience in fintech, SaaS, and cloud systems. I think about the product as well as the code, balancing system design, user experience, and what the business needs.
+            I&apos;m a Full Stack Software Engineer with 4+ years of experience in fintech, SaaS, and cloud systems. I think about the product as well as the code, balancing user experience and what the business needs.
           </p>
           <dl className="mt-10 grid gap-6 sm:grid-cols-3">
             {stats.map((stat) => (
