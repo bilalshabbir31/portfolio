@@ -1,81 +1,88 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
-const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const navLinks = [
+  { name: 'About', href: '#about' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Education', href: '#education' },
+  { name: 'Contact', href: '#contact' },
+];
+
+const useActiveSection = () => {
+  const [active, setActive] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const update = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const passed = navLinks.filter(
+        ({ href }) => document.querySelector(href).getBoundingClientRect().top <= window.innerHeight * 0.4,
+      );
+      setActive((atBottom ? navLinks.at(-1) : passed.at(-1))?.href ?? '');
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Education', href: '#education' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  return active;
+};
+
+const Header = () => {
+  const active = useActiveSection();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800 shadow-lg shadow-black/20'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-        <a href="#" className="text-xl font-bold gradient-text">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-base">
+      <div className="container-page flex h-16 items-center justify-between">
+        <a href="#home" className="font-display text-lg font-bold">
           Muhammad Bilal
         </a>
 
-        <nav className="hidden md:flex items-center space-x-8">
+        <nav className="hidden gap-7 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-zinc-400 hover:text-violet-400 transition-colors text-sm font-medium relative group"
+              aria-current={active === link.href ? 'true' : undefined}
+              className="relative py-2 font-medium text-soft transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-ink aria-[current]:text-ink aria-[current]:after:scale-x-100"
             >
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-violet-500 to-rose-400 transition-all group-hover:w-full" />
             </a>
           ))}
         </nav>
 
         <button
-          className="md:hidden text-zinc-400 hover:text-violet-400 transition-colors"
+          type="button"
+          className="-mr-3 px-3 py-3 font-medium md:hidden"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {isMenuOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
+          {isMenuOpen ? 'Close' : 'Menu'}
         </button>
-
-        {isMenuOpen && (
-          <div className="absolute top-full left-0 w-full surface-card md:hidden rounded-none border-t-0">
-            <nav className="flex flex-col py-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="px-6 py-3 text-zinc-400 hover:text-violet-400 hover:bg-violet-500/10 transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.name}
-                </a>
-              ))}
-            </nav>
-          </div>
-        )}
       </div>
+
+      {isMenuOpen && (
+        <nav id="mobile-menu" className="border-t border-line py-3 md:hidden">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              aria-current={active === link.href ? 'true' : undefined}
+              className="container-page block py-3 text-lg aria-[current]:font-semibold aria-[current]:text-accent"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {link.name}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 };

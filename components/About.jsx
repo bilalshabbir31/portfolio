@@ -1,77 +1,57 @@
+import Section from './Section';
+
+const features = [
+  {
+    title: 'Full-stack development',
+    description:
+      'I build secure APIs, microservices, and event-driven systems with Node.js, Express.js, Ruby on Rails, and React.js. I work with PostgreSQL and MongoDB, and manage deployments and infrastructure on AWS.',
+  },
+  {
+    title: 'Real products',
+    description:
+      'I have worked on a fintech trading platform, an email security product, and a serverless data platform.',
+  },
+  {
+    title: 'AI and real-time systems',
+    description:
+      'I build AI agents with tool calling, document search (RAG), and human approval for sensitive actions, along with real-time features such as live pricing and support chat.',
+  },
+];
+
+const stats = [
+  { value: '4+', label: 'years of experience' },
+  { value: '100M+', label: 'records a month handled at BentPixels' },
+  { value: '3', label: 'internal portals built at Save in Gold' },
+];
+
 const About = () => {
-  const features = [
-    {
-      icon: '🚀',
-      title: 'Professional Expertise',
-      description:
-        'Specialized in full-stack development with Node.js, Express.js, Ruby on Rails, and React.js. Expert in building RESTful APIs, GraphQL, microservices architecture, and deploying scalable applications on AWS and Heroku. Proficient in PostgreSQL and MongoDB for database management.',
-    },
-    {
-      icon: '💼',
-      title: 'Proven Track Record',
-      description:
-        'Successfully delivered projects ranging from fintech trading platforms to email security solutions and big data analytics, consistently achieving significant performance improvements and business impact.',
-    },
-    {
-      icon: '⚡',
-      title: 'Technical Innovation',
-      description:
-        'Passionate about microservices architecture, real-time features with WebSocket and Socket.IO, serverless architectures with AWS Lambda, and optimizing database queries through strategic schema design, indexing, and aggregation pipelines.',
-    },
-  ];
-
-  const stats = [
-    { icon: '📅', value: '3+', label: 'Years Experience' },
-    { icon: '✅', value: '10+', label: 'Major Projects' },
-    { icon: '⚙️', value: '20+', label: 'Technologies' },
-  ];
-
   return (
-    <section id="about" className="section-padding section-alt">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12 reveal-scale">
-          <h2 className="section-title">About Me</h2>
-          <div className="accent-bar mb-4" />
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="reveal-left">
-              <h3 className="text-2xl font-bold gradient-text mb-4">Crafting Digital Excellence</h3>
-              <div className="border-l-4 border-violet-500 pl-4 mb-6">
-                <p className="text-zinc-400 leading-relaxed">
-                  A passionate Full Stack Developer with over 3 years of experience building scalable, high-performance web applications that drive business results. Currently based in Dubai, UAE, specializing in modern web technologies, fintech systems, and cloud solutions.
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-4" data-stagger data-stagger-delay="100">
-              {features.map((feature, index) => (
-                <div key={index} className="stagger-item surface-card-hover p-5">
-                  <div className="flex items-start gap-4">
-                    <div className="text-4xl">{feature.icon}</div>
-                    <div>
-                      <h4 className="text-lg font-bold text-zinc-100 mb-2">{feature.title}</h4>
-                      <p className="text-zinc-400 text-sm leading-relaxed">{feature.description}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-6" data-stagger data-stagger-delay="150">
-            {stats.map((stat, index) => (
-              <div key={index} className="stagger-item surface-card-hover p-6 text-center">
-                <div className="text-4xl mb-3">{stat.icon}</div>
-                <div className="text-4xl font-bold gradient-text mb-2">{stat.value}</div>
-                <div className="text-zinc-400 text-sm font-medium">{stat.label}</div>
+    <Section id="about" title="About me">
+      <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <div>
+          <p className="max-w-2xl text-xl leading-relaxed md:text-2xl md:leading-relaxed">
+            I&apos;m a Full Stack Software Engineer with 4+ years of experience in fintech, SaaS, and cloud systems. I think about the product as well as the code, balancing system design, user experience, and what the business needs.
+          </p>
+          <dl className="mt-10 grid gap-6 sm:grid-cols-3">
+            {stats.map((stat) => (
+              <div key={stat.label} className="reveal flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-soft">{stat.label}</dt>
+                <dd className="font-display text-4xl font-bold text-accent">{stat.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
+        </div>
+
+        <div className="space-y-8">
+          {features.map((feature) => (
+            <div key={feature.title} className="reveal">
+              <h3 className="text-xl font-semibold">{feature.title}</h3>
+              <p className="mt-2 leading-relaxed text-soft">{feature.description}</p>
+            </div>
+          ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 };
 

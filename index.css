@@ -3,212 +3,179 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-cream text-ink antialiased;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  html {
+    @apply bg-base;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
   }
 
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+  body {
+    @apply font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
   }
 
   ::selection {
-    @apply bg-violet-500/40 text-violet-100;
+    @apply bg-accent;
+    color: #0f0e15;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-accent rounded-sm;
   }
 }
 
 @layer components {
-  .surface-card {
-    @apply bg-zinc-900/70 backdrop-blur-sm border border-zinc-800/80 rounded-2xl
-      shadow-lg shadow-black/20;
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
-  .surface-card-hover {
-    @apply surface-card transition-all duration-300
-      hover:shadow-xl hover:shadow-violet-500/10 hover:border-violet-500/30 hover:-translate-y-1.5;
-  }
-
-  .gradient-text {
-    @apply bg-gradient-to-r from-violet-400 via-violet-300 to-rose-400 bg-clip-text text-transparent;
-  }
-
-  .section-padding {
-    @apply py-20 px-6;
-  }
-
-  .container-custom {
-    @apply max-w-4xl mx-auto;
-  }
-
-  .section-title {
-    @apply text-3xl md:text-4xl font-bold text-zinc-50 mb-2;
-  }
-
-  .section-subtitle {
-    @apply text-zinc-400 mb-10;
-  }
-
-  .accent-bar {
-    @apply w-16 h-1 rounded-full bg-gradient-to-r from-violet-500 to-rose-400 mx-auto;
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-5 py-3 font-semibold transition-colors;
   }
 
   .btn-primary {
-    @apply px-6 py-3 bg-gradient-to-r from-violet-600 to-violet-500 text-white font-medium rounded-xl
-      hover:from-violet-500 hover:to-violet-400 transition-all duration-300
-      shadow-lg shadow-violet-600/30 hover:shadow-violet-500/40 hover:scale-105;
+    @apply btn bg-accent hover:bg-ink;
+    color: #0f0e15;
   }
 
-  .btn-outline {
-    @apply px-6 py-3 border-2 border-violet-500/50 text-violet-300 font-medium rounded-xl
-      hover:bg-violet-500/10 hover:border-violet-400 transition-all duration-300 hover:scale-105;
+  .btn-secondary {
+    @apply btn border border-line text-ink hover:border-accent;
   }
 
-  .tech-badge {
-    @apply px-3 py-1.5 bg-violet-500/10 text-violet-300 text-sm rounded-lg border border-violet-500/20
-      font-medium transition-all duration-300 hover:bg-violet-500/20 hover:border-violet-400/40 hover:scale-105;
-  }
-
-  .float-icon-card {
-    @apply bg-zinc-900/90 border border-zinc-700/80 shadow-lg shadow-black/40
-      hover:shadow-violet-500/20 hover:border-violet-500/30 hover:scale-110 transition-transform duration-300;
-  }
-
-  .section-alt {
-    @apply bg-zinc-900/40;
-  }
-
-  .hero-mesh {
-    background-image:
-      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(139, 92, 246, 0.18) 0%, transparent 55%),
-      radial-gradient(ellipse 70% 50% at 90% 10%, rgba(244, 63, 94, 0.1) 0%, transparent 50%),
-      radial-gradient(ellipse 60% 40% at 50% 90%, rgba(124, 58, 237, 0.08) 0%, transparent 50%);
-  }
-
-  .period-badge {
-    @apply text-sm text-violet-300 whitespace-nowrap bg-violet-500/15 px-3 py-1 rounded-full
-      border border-violet-500/25 font-medium;
-  }
-
-  .highlight-box {
-    @apply p-4 bg-violet-500/10 rounded-xl border border-violet-500/20;
-  }
-
-  .card-glow {
-    @apply absolute top-0 right-0 w-36 h-36 bg-gradient-to-br from-violet-500/15 to-transparent rounded-bl-full;
+  .text-link {
+    @apply text-ink underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-accent;
   }
 }
 
-@layer utilities {
-  .slide-up {
-    animation: slideUp 0.8s ease-out forwards;
-    opacity: 0;
-  }
+.tick-mask {
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+}
 
-  .stagger-1 { animation-delay: 0.1s; }
-  .stagger-2 { animation-delay: 0.2s; }
-  .stagger-3 { animation-delay: 0.3s; }
-  .stagger-4 { animation-delay: 0.4s; }
-  .stagger-5 { animation-delay: 0.5s; }
+.tick-line {
+  width: max(200%, 2400px);
+  max-width: none;
+  opacity: 0.55;
+}
 
-  .floating-icon {
-    animation: float 5s ease-in-out infinite;
-  }
+/* Tools circling in the hero. Sizes are relative to the orbit's own width. */
+.orbit {
+  container-type: inline-size;
+}
 
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+.orbit-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13cqw;
+  height: 13cqw;
+  margin: -6.5cqw;
+  transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle)));
+}
 
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .reveal-scale {
-    opacity: 0;
-    transform: scale(0.88) translateY(24px);
-    transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-
-  .reveal-scale.visible {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-
-  .reveal-left {
-    opacity: 0;
-    transform: translateX(-48px);
-    transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal-left.visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .reveal-right {
-    opacity: 0;
-    transform: translateX(48px);
-    transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal-right.visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .reveal-flip {
-    opacity: 0;
-    transform: perspective(800px) rotateX(12deg) translateY(30px);
-    transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal-flip.visible {
-    opacity: 1;
-    transform: perspective(800px) rotateX(0) translateY(0);
-  }
-
-  .stagger-item {
-    opacity: 0;
-    transform: translateY(40px) scale(0.94);
-    transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.34, 1.25, 0.64, 1);
-  }
-
-  .stagger-item.visible {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  .badge-pop-item {
-    opacity: 0;
-    transform: scale(0.6);
-    transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.34, 1.5, 0.64, 1);
-  }
-
-  .badge-pop-item.visible {
-    opacity: 1;
-    transform: scale(1);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
-@keyframes slideUp {
+@media (prefers-reduced-motion: no-preference) {
+  /* Page load */
+  .word {
+    display: inline-block;
+    overflow: hidden;
+    padding-block: 0.08em;
+    margin-block: -0.08em;
+  }
+
+  .word > span {
+    display: inline-block;
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .status-dot {
+    animation: ring 2.4s ease-out infinite;
+  }
+
+  .orbit-inner {
+    animation: orbit 28s linear infinite;
+  }
+
+  .orbit-outer {
+    animation: orbit 44s linear infinite reverse;
+  }
+
+  .orbit:hover .orbit-item {
+    animation-play-state: paused;
+  }
+
+  .caret {
+    margin-left: 0.12em;
+    border-right: 2px solid currentColor;
+    animation: blink 1s steps(2, jump-none) infinite;
+  }
+
+  .tick-line {
+    animation: slide 45s linear infinite;
+  }
+
+  /* Scroll: browsers without scroll-driven animations show the content straight away. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes fade-up {
   from {
     opacity: 0;
     transform: translateY(28px);
   }
+}
+
+@keyframes ring {
+  from {
+    box-shadow: 0 0 0 0 rgb(167 148 255 / 0.6);
+  }
+  70%,
   to {
-    opacity: 1;
-    transform: translateY(0);
+    box-shadow: 0 0 0 10px rgb(167 148 255 / 0);
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
   }
-  50% {
-    transform: translateY(-14px) rotate(2deg);
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(calc(var(--angle) + 360deg)) translateX(var(--radius)) rotate(calc(-1 * var(--angle) - 360deg));
+  }
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
   }
 }

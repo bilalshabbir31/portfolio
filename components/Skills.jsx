@@ -1,74 +1,62 @@
+import Section from './Section';
+import ToolIcon from './ToolIcon';
+
+const skillCategories = [
+  {
+    category: 'Languages',
+    skills: ['TypeScript', 'JavaScript', 'Golang', 'Ruby', 'Python', 'Java', 'C++'],
+  },
+  {
+    category: 'Frontend',
+    skills: ['React.js', 'Redux', 'Zustand', 'RTK Query', 'Tailwind CSS', 'Stimulus JS', 'Hotwire', 'Turbo Rails'],
+  },
+  {
+    category: 'Backend',
+    skills: ['Node.js', 'Express.js', 'Ruby on Rails', 'Microservices', 'RESTful APIs', 'GraphQL', 'gRPC', 'Apache Kafka'],
+  },
+  {
+    category: 'AI',
+    skills: ['Claude API', 'Gemini API', 'AI Agents', 'MCP', 'RAG', 'Tool Calling', 'pgvector'],
+  },
+  {
+    category: 'Fintech & Real-time',
+    skills: ['FIX Protocol', 'Stripe', 'AFS', 'KYC', 'AML', 'WebSocket', 'Socket.IO', 'BullMQ'],
+  },
+  {
+    category: 'Databases',
+    skills: ['PostgreSQL', 'MongoDB', 'Mongoose', 'Prisma', 'MSSQL', 'MySQL', 'Redis', 'AWS Redshift'],
+  },
+  {
+    category: 'Cloud & DevOps',
+    skills: ['AWS', 'Docker', 'CI/CD', 'GitHub Actions', 'GitLab CI', 'Jenkins', 'Terraform', 'Lambda', 'S3', 'EC2', 'ECS', 'Heroku', 'Vercel', 'Ansible'],
+  },
+  {
+    category: 'Tools & Testing',
+    skills: ['Git', 'RSpec', 'Sidekiq', 'Swagger'],
+  },
+];
+
 const Skills = () => {
-  const skillCategories = [
-    {
-      category: 'Languages',
-      skills: ['TypeScript', 'JavaScript', 'Golang', 'Ruby', 'Python', 'Java', 'C++'],
-      icon: '💻',
-    },
-    {
-      category: 'Frontend',
-      skills: ['React.js', 'Redux', 'Zustand', 'RTK Query', 'Tailwind CSS', 'Stimulus JS', 'Hotwire', 'Turbo Rails'],
-      icon: '🎨',
-    },
-    {
-      category: 'Backend',
-      skills: ['Node.js', 'Express.js', 'Ruby on Rails', 'RESTful APIs', 'GraphQL', 'gRPC'],
-      icon: '⚙️',
-    },
-    {
-      category: 'Fintech & Real-time',
-      skills: ['WebSocket', 'FIX Parser', 'Stripe', 'Fintech', 'Socket.IO', 'BullMQ'],
-      icon: '💳',
-    },
-    {
-      category: 'Databases',
-      skills: ['PostgreSQL', 'MongoDB', 'Mongoose', 'Prisma', 'MSSQL', 'MySQL', 'Redis', 'Kafka'],
-      icon: '🗄️',
-    },
-    {
-      category: 'Cloud & DevOps',
-      skills: ['AWS', 'Docker', 'CI/CD', 'GitHub Actions', 'GitLab CI', 'Jenkins', 'Terraform', 'Lambda', 'S3', 'EC2', 'Heroku', 'Vercel', 'Ansible'],
-      icon: '☁️',
-    },
-    {
-      category: 'Tools & Testing',
-      skills: ['Git', 'RSpec', 'Sidekiq', 'Swagger'],
-      icon: '🛠️',
-    },
-  ];
-
   return (
-    <section id="skills" className="section-padding">
-      <div className="container-custom">
-        <div className="text-center mb-12 reveal-flip">
-          <h2 className="section-title">Technical Skills</h2>
-          <div className="accent-bar mb-4" />
-          <p className="section-subtitle mb-0">Technologies and tools I work with</p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6" data-stagger data-stagger-delay="120">
-          {skillCategories.map((category, index) => (
-            <div
-              key={index}
-              className="stagger-item surface-card-hover p-5"
-              data-stagger-badges="true"
-            >
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-2xl">{category.icon}</span>
-                <h3 className="text-lg font-bold text-zinc-100">{category.category}</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, idx) => (
-                  <span key={idx} className="tech-badge badge-pop-item">
+    <Section id="skills" title="Skills">
+      <dl className="divide-y divide-line">
+        {skillCategories.map(({ category, skills }) => (
+          <div key={category} className="reveal grid gap-2 py-5 first:pt-0 last:pb-0 md:grid-cols-[1fr_2.4fr] md:gap-12">
+            <dt className="font-display text-xl font-semibold">{category}</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-x-7 gap-y-3">
+                {skills.map((skill) => (
+                  <li key={skill} className="group flex items-center gap-2.5 text-lg text-soft transition-colors hover:text-ink">
+                    <ToolIcon name={skill} className="h-5 w-5 transition-colors group-hover:text-accent" />
                     {skill}
-                  </span>
+                  </li>
                 ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
   );
 };
 
