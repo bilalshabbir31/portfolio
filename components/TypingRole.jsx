@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const ROLES = ['Full Stack Software Engineer', 'Forward Deployed Engineer', 'Backend Engineer', 'AI Agent Developer', 'System Design'];
+const ROLES = ['Full Stack Software Engineer', 'Forward Deployed Engineer', 'Backend Engineer', 'AI Agent Developer'];
 
 const TYPE_MS = 65;
 const DELETE_MS = 35;
